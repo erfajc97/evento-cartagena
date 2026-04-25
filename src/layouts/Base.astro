@@ -1,0 +1,215 @@
+---
+import "../styles/global.css";
+import { EVENT } from "../lib/event";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const siteUrl = "https://summit.luntriqa.com";
+
+const {
+  title = `${EVENT.name} · ${EVENT.dateLabel} · ${EVENT.city}`,
+  description = `${EVENT.tagline} Cumbre privada Insurtech para CEOs, presidentes y líderes del sector asegurador, financiero y de brokers. ${EVENT.dateLabel} en el Sofitel Legend Santa Clara, Cartagena. Solo por invitación.`,
+  ogImage = "/og-cover.jpg",
+  canonical = "/",
+} = Astro.props;
+
+const canonicalUrl = `${siteUrl}${canonical}`;
+const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
+
+const eventLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: EVENT.name,
+  description,
+  startDate: EVENT.date,
+  endDate: "2026-09-02T23:30:00-05:00",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: "Sofitel Legend Santa Clara",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Calle del Torno No. 39-29, Barrio San Diego",
+      addressLocality: "Cartagena de Indias",
+      addressRegion: "Bolívar",
+      addressCountry: "CO",
+    },
+  },
+  image: [resolvedOgImage],
+  organizer: {
+    "@type": "Organization",
+    name: "Luntriqa",
+    url: "https://www.luntriqa.com",
+  },
+  offers: {
+    "@type": "Offer",
+    url: `${siteUrl}/#acceso`,
+    price: "1450",
+    priceCurrency: "USD",
+    availability: "https://schema.org/LimitedAvailability",
+    validFrom: "2026-04-01T00:00:00-05:00",
+  },
+  inLanguage: ["es", "en"],
+  audience: {
+    "@type": "Audience",
+    audienceType: "C-Suite executives, insurance industry leaders, brokers, regulators",
+  },
+};
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Luntriqa",
+  url: "https://www.luntriqa.com",
+  logo: `${siteUrl}/logo.png`,
+  description:
+    "Plataforma Insurtech que conecta aseguradoras, brokers y clientes en un solo ecosistema digital. Automatiza siniestros, ventas y operaciones sin detener tu negocio.",
+  sameAs: [
+    "https://www.instagram.com/luntriqa",
+    "https://www.tiktok.com/@luntriqa",
+    "https://www.facebook.com/share/1B1VwvLaUQ/",
+    "https://www.linkedin.com/company/luntriqa",
+  ],
+};
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: EVENT.name,
+  url: siteUrl,
+  description,
+  inLanguage: "es-CO",
+  publisher: { "@type": "Organization", name: "Luntriqa" },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Luntriqa", item: "https://www.luntriqa.com" },
+    { "@type": "ListItem", position: 2, name: "Summit · Cartagena 2026", item: siteUrl },
+  ],
+};
+---
+<!doctype html>
+<html lang="es-CO" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0809" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="author" content="Luntriqa" />
+    <meta name="publisher" content="Luntriqa" />
+    <meta name="language" content="Spanish" />
+    <meta name="geo.region" content="CO-BOL" />
+    <meta name="geo.placename" content="Cartagena de Indias" />
+    <meta name="geo.position" content="10.4236;-75.5378" />
+    <meta name="ICBM" content="10.4236, -75.5378" />
+    <meta name="keywords" content="Luntriqa, Insurtech Colombia, evento asegurador Cartagena, summit insurtech LATAM, automatización seguros, CEOs sector asegurador, brokers, siniestros, suscripción algorítmica, seguros embebidos" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es-CO" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luntriqa Summit" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={`${EVENT.name} — ${EVENT.dateLabel}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_CO" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:site" content="@luntriqa" />
+
+    <!-- Event-specific meta -->
+    <meta property="event:start_time" content={EVENT.date} />
+    <meta property="event:location" content={EVENT.location} />
+
+    <!-- Favicon (SVG fallback to PNG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0809'/%3E%3Ctext x='50%25' y='62%25' font-family='serif' font-size='22' fill='%23d4a857' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0809'/%3E%3Ctext x='50%25' y='62%25' font-family='serif' font-size='22' fill='%23d4a857' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+
+    <!-- Resource hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://i.pravatar.cc" />
+    <link rel="dns-prefetch" href="https://picsum.photos" />
+    <link rel="dns-prefetch" href="https://api.hsforms.com" />
+
+    <!-- Fonts (preload + non-blocking) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(eventLd)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationLd)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
+  </head>
+
+  <body class="antialiased overflow-x-hidden">
+    <slot />
+  </body>
+</html>
+
+<script is:inline>
+  // Reveal-on-scroll observer (IntersectionObserver, no deps).
+  const revealIO = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          revealIO.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => revealIO.observe(el));
+
+  // Section visibility observer — pauses CSS animations + canvas anims when
+  // the section is offscreen. Big win for scroll perf on long pages.
+  const offscreenIO = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        e.target.dataset.offscreen = e.isIntersecting ? "false" : "true";
+      }
+    },
+    { rootMargin: "200px 0px 200px 0px" }
+  );
+  document.querySelectorAll("main > section").forEach((s) => {
+    s.dataset.offscreen = "false";
+    offscreenIO.observe(s);
+  });
+</script>
+
+<style is:global>
+  [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .9s cubic-bezier(0.16, 1, 0.3, 1), transform .9s cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+  [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); will-change: auto; }
+  [data-reveal-delay="1"] { transition-delay: 100ms; }
+  [data-reveal-delay="2"] { transition-delay: 200ms; }
+  [data-reveal-delay="3"] { transition-delay: 320ms; }
+  [data-reveal-delay="4"] { transition-delay: 460ms; }
+</style>

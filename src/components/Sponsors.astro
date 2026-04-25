@@ -1,0 +1,27 @@
+---
+const sponsors = ["INSURE/X", "PolicyOS", "Latam Re", "ClaimsAI", "Bind Capital", "Aval·Tech", "Quantum Re", "Underwrite.io"];
+---
+<section class="relative bg-[var(--color-bg)] text-[var(--color-ink)] py-20 sm:py-24 border-t border-[var(--color-line)]">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="text-center mb-10" data-reveal>
+      <span class="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[var(--color-ink-dim)]">
+        <span class="ornament text-[var(--color-gold)]"></span>
+        Aliados estratégicos · Edición 2026
+        <span class="ornament text-[var(--color-gold)]"></span>
+      </span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+      {sponsors.map((s, i) => (
+        <div
+          class="group rounded-2xl border border-[var(--color-line)] bg-gradient-to-br from-white/[0.02] to-transparent hover:border-[var(--color-gold)]/30 hover:from-white/[0.05] aspect-[5/3] flex items-center justify-center transition-all duration-700 lift-on-hover"
+          data-reveal
+          data-reveal-delay={String((i % 4) + 1)}
+        >
+          <span class="font-serif text-sm sm:text-base text-[var(--color-ink-dim)] tracking-[0.08em] group-hover:text-[var(--color-gold-soft)] transition-colors duration-500">
+            {s}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

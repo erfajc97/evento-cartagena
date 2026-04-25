@@ -1,0 +1,61 @@
+---
+import { portrait } from "../lib/images";
+
+const speakers = [
+  { name: "Mariana Vélez", role: "Chief Underwriting Officer", org: "Aseguradora Bolívar", img: portrait(47) },
+  { name: "Andrés Linares", role: "Founder & CEO", org: "Pólizas.io", img: portrait(60) },
+  { name: "Diego Restrepo", role: "Chief Technology Officer", org: "SURA Insurtech", img: portrait(13) },
+  { name: "Laura Cárdenas", role: "Director of Open Insurance", org: "Superintendencia Financiera", img: portrait(36) },
+  { name: "Felipe Ortiz", role: "VP Embedded Insurance", org: "Rappi · Financial Services", img: portrait(8) },
+  { name: "Camila Hoyos", role: "Head of Claims AI", org: "Reaseguradora MAPFRE LATAM", img: portrait(45) },
+  { name: "Sebastián Jaramillo", role: "Partner", org: "Bind Capital", img: portrait(33) },
+  { name: "Valeria Pardo", role: "Chief Distribution Officer", org: "Liberty Seguros LATAM", img: portrait(26) },
+];
+---
+<section id="speakers" class="relative bg-[var(--color-bg-soft)] text-[var(--color-ink)] py-28 sm:py-36 overflow-hidden">
+  <div class="glow-blob teal absolute -top-20 right-0 w-[28rem] h-[28rem]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="flex items-end justify-between flex-wrap gap-8 mb-14">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-5" data-reveal>
+          <span class="ornament text-[var(--color-gold)]"></span>
+          <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">Voces confirmadas</span>
+        </div>
+        <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.02em] text-balance" data-reveal data-reveal-delay="1">
+          Los <em class="italic gold-text">tomadores de decisión</em> que usualmente no salen a hablar.
+        </h2>
+      </div>
+      <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[var(--color-ink-dim)] px-4 py-2 rounded-full border border-[var(--color-line)]" data-reveal data-reveal-delay="2">
+        <span class="inline-block w-1.5 h-1.5 bg-[var(--color-coral)] rounded-full animate-[pulse-slow_3s_ease-in-out_infinite]"></span>
+        + 9 por anunciar
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      {speakers.map((s, i) => (
+        <article
+          class="group relative rounded-3xl overflow-hidden bg-[var(--color-bg)] aspect-[3/4] border border-[var(--color-line)] hover:border-[var(--color-gold)]/40 transition-all duration-700 lift-on-hover"
+          data-reveal
+          data-reveal-delay={String((i % 4) + 1)}
+        >
+          <img
+            src={s.img}
+            alt={s.name}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover grayscale-[0.7] contrast-[1.05] brightness-[0.85] saturate-[0.7] transition-all duration-[1500ms] ease-out group-hover:grayscale-0 group-hover:brightness-[0.95] group-hover:saturate-100 group-hover:scale-[1.06]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 via-30% to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-gold)]/0 to-[var(--color-coral)]/0 group-hover:from-[var(--color-gold)]/[0.08] group-hover:to-[var(--color-coral)]/[0.06] transition-all duration-700 mix-blend-overlay"></div>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-[var(--color-gold-soft)] mb-1.5 line-clamp-1">{s.org}</div>
+            <h3 class="font-serif text-xl sm:text-2xl leading-tight text-balance">{s.name}</h3>
+            <div class="text-xs sm:text-sm text-[var(--color-ink-dim)] mt-1 line-clamp-2">{s.role}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

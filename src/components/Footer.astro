@@ -1,0 +1,68 @@
+---
+import { EVENT } from "../lib/event";
+const year = new Date().getFullYear();
+---
+<footer class="relative bg-[var(--color-bg)] text-[var(--color-ink-dim)] border-t border-[var(--color-line)] overflow-hidden">
+  <div class="glow-blob gold absolute -top-20 right-1/4 w-[24rem] h-[24rem] opacity-30"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 sm:py-20 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="relative w-10 h-10 rounded-full border border-[var(--color-gold)]/40 flex items-center justify-center">
+          <span class="absolute inset-0 rounded-full bg-gradient-to-br from-[var(--color-gold)]/30 via-transparent to-[var(--color-coral)]/30"></span>
+          <span class="relative font-serif text-base gold-text">C</span>
+        </span>
+        <div class="font-serif text-xl text-[var(--color-ink)]">
+          <span class="gold-text">Cartagena</span> <span class="text-[var(--color-ink-dim)]">Insurtech Summit</span>
+        </div>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed max-w-md text-pretty">
+        Una cumbre privada para los líderes que están redefiniendo el seguro en LATAM. Producida por <span class="text-[var(--color-ink)]">colectivo insurtech LATAM</span>.
+      </p>
+
+      <div class="mt-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] px-4 py-2 rounded-full border border-[var(--color-line)] w-fit">
+        <span class="inline-block w-1.5 h-1.5 bg-[var(--color-coral)] rounded-full animate-[pulse-slow_3s_ease-in-out_infinite]"></span>
+        Aplicaciones abiertas
+      </div>
+    </div>
+
+    <div class="md:col-span-3">
+      <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink)] mb-4">Cumbre</div>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#evento" class="hover:text-[var(--color-ink)] transition-colors">El Evento</a></li>
+        <li><a href="#agenda" class="hover:text-[var(--color-ink)] transition-colors">Agenda</a></li>
+        <li><a href="#speakers" class="hover:text-[var(--color-ink)] transition-colors">Voces</a></li>
+        <li><a href="#galeria" class="hover:text-[var(--color-ink)] transition-colors">Cartagena</a></li>
+        <li><a href="#acceso" class="hover:text-[var(--color-ink)] transition-colors">Acceso</a></li>
+      </ul>
+    </div>
+
+    <div class="md:col-span-4">
+      <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink)] mb-4">Contacto</div>
+      <ul class="space-y-2 text-sm">
+        <li><a href="mailto:hola@cis.events" class="hover:text-[var(--color-ink)] transition-colors">hola@cis.events</a></li>
+        <li>{EVENT.location}</li>
+        <li>{EVENT.dateLabel}</li>
+      </ul>
+
+      <div class="mt-6 flex items-center gap-2">
+        {["LinkedIn", "Email", "Press"].map((s) => (
+          <a href="#" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--color-line)] hover:border-[var(--color-gold)]/40 text-[var(--color-ink-dim)] hover:text-[var(--color-ink)] transition-colors text-[10px] uppercase tracking-wider">
+            {s[0]}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-t border-[var(--color-line)]">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-dim)]">
+      <div>© {year} CIS · Todos los derechos reservados</div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-[var(--color-ink)]">Privacidad</a>
+        <a href="#" class="hover:text-[var(--color-ink)]">Código de conducta</a>
+        <a href="#" class="hover:text-[var(--color-ink)]">Prensa</a>
+      </div>
+    </div>
+  </div>
+</footer>

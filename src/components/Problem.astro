@@ -1,0 +1,69 @@
+---
+const pains = [
+  {
+    icon: "📉",
+    t: "Pérdida de Eficiencia",
+    d: "Pérdida de millones en eficiencia operativa.",
+    accent: "from-[var(--color-coral)]/25 to-transparent",
+  },
+  {
+    icon: "✕",
+    t: "Ventas No Escalables",
+    d: "Ventas que no escalan por limitaciones del sistema.",
+    accent: "from-[var(--color-coral-deep)]/25 to-transparent",
+  },
+  {
+    icon: "⏳",
+    t: "Procesos Lentos",
+    d: "Procesos lentos y dependientes de personas.",
+    accent: "from-[var(--color-rose)]/25 to-transparent",
+  },
+  {
+    icon: "⚠",
+    t: "Falta de Control",
+    d: "Falta de control en siniestros y operaciones.",
+    accent: "from-[var(--color-gold)]/25 to-transparent",
+  },
+];
+---
+<section class="relative bg-[var(--color-bg)] text-[var(--color-ink)] py-24 sm:py-32 border-t border-[var(--color-line)] overflow-hidden">
+  <div class="glow-blob coral absolute -top-24 right-1/4 w-[32rem] h-[32rem]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 mb-12 sm:mb-16 items-end">
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-3 mb-5" data-reveal>
+          <span class="ornament text-[var(--color-coral)]"></span>
+          <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-coral)]">El problema</span>
+        </div>
+        <h2 class="font-serif font-light text-3xl sm:text-4xl lg:text-[3.5rem] leading-[1.05] tracking-[-0.02em] text-balance" data-reveal data-reveal-delay="1">
+          Modernizar y automatizar tu operación <em class="italic coral-text">ya no es opcional.</em>
+        </h2>
+      </div>
+      <p class="lg:col-span-5 text-base text-[var(--color-ink-dim)] leading-relaxed text-pretty" data-reveal data-reveal-delay="2">
+        El sector asegurador, financiero y de brokers está evolucionando a una velocidad sin precedentes. Sin embargo, muchas compañías siguen operando con procesos manuales, sistemas desconectados y estructuras que generan pérdidas constantes.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {pains.map((p, i) => (
+        <article
+          class={`group relative rounded-3xl border border-[var(--color-line)] bg-gradient-to-br ${p.accent} p-7 min-h-[230px] flex flex-col overflow-hidden transition-all duration-700 hover:border-[var(--color-coral)]/30 lift-on-hover`}
+          data-reveal
+          data-reveal-delay={String((i % 4) + 1)}
+        >
+          <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[var(--color-coral)]/[0.04] group-hover:bg-[var(--color-coral)]/[0.10] transition-all duration-1000 blur-3xl"></div>
+
+          <div class="relative w-12 h-12 rounded-2xl border border-[var(--color-line)] bg-black/40 flex items-center justify-center text-xl mb-6 transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6">
+            <span>{p.icon}</span>
+          </div>
+
+          <h3 class="relative font-serif text-xl sm:text-2xl text-[var(--color-ink)] leading-tight">{p.t}</h3>
+          <p class="relative mt-3 text-sm text-[var(--color-ink-dim)] leading-relaxed flex-1 text-pretty">{p.d}</p>
+
+          <div class="relative mt-5 h-px w-10 bg-[var(--color-coral)]/40 group-hover:w-20 transition-all duration-700"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+---
+import { SpiralAnimation } from "./ui/spiral-animation";
+import { Countdown } from "./Countdown";
+import { EVENT } from "../lib/event";
+---
+<section id="top" class="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-bg)]">
+  <!-- Layered gradient backdrop (no photo) -->
+  <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_30%,rgba(212,168,87,0.18),transparent_55%),radial-gradient(ellipse_at_85%_70%,rgba(226,106,74,0.18),transparent_55%),radial-gradient(ellipse_at_50%_100%,rgba(45,89,97,0.35),transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,#0a0809_0%,#10090b_55%,#080608_100%)] mix-blend-multiply"></div>
+  </div>
+
+  <!-- Spiral animation (React island, client-only) -->
+  <div class="absolute inset-0 z-[1] opacity-90 mix-blend-screen pointer-events-none">
+    <SpiralAnimation client:only="react" />
+  </div>
+
+  <!-- Floating orbs for depth (no photos) -->
+  <div class="glow-blob gold absolute top-[8%] -right-[12%] w-[44rem] h-[44rem] animate-[drift_28s_ease-in-out_infinite]"></div>
+  <div class="glow-blob coral absolute bottom-[2%] -left-[18%] w-[40rem] h-[40rem] animate-[drift_32s_ease-in-out_infinite_reverse]"></div>
+
+  <!-- Vignette + grain -->
+  <div class="absolute inset-0 z-[2] pointer-events-none [background:radial-gradient(ellipse_at_center,transparent_30%,rgba(10,8,9,0.45)_75%,rgba(10,8,9,0.85)_100%)]"></div>
+  <div class="grain z-[2]"></div>
+
+  <!-- Foreground content -->
+  <div class="relative z-10 min-h-[100svh] flex flex-col">
+    <div class="flex-1 flex items-center">
+      <div class="mx-auto max-w-[88rem] w-full px-5 sm:px-8 lg:px-14 pt-32 sm:pt-32 pb-24 grid lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-center">
+        <div class="lg:col-span-7 xl:col-span-7">
+          <div class="flex items-center gap-3 mb-7" data-reveal>
+            <span class="ornament text-[var(--color-gold)]"></span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.45em] text-[var(--color-gold-soft)]">
+              {EVENT.hero.eyebrow}
+            </span>
+          </div>
+
+          <h1
+            class="font-serif font-light text-[clamp(2.2rem,5.6vw,5.4rem)] leading-[1.04] tracking-[-0.025em] text-balance max-w-[18ch]"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            La <em class="italic font-light gold-text">nueva era</em> del sector asegurador, financiero y <span class="coral-text">brokers</span> ya comenzó.
+          </h1>
+
+          <p
+            class="mt-7 sm:mt-9 max-w-2xl text-base sm:text-lg text-[var(--color-ink-dim)] leading-relaxed text-pretty"
+            data-reveal
+            data-reveal-delay="2"
+          >
+            {EVENT.hero.sub}
+          </p>
+
+          <div class="mt-9 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4" data-reveal data-reveal-delay="3">
+            <button
+              type="button"
+              data-open-modal="invitation"
+              class="cta-glow group inline-flex items-center gap-3 bg-[var(--color-gold)] text-black px-7 py-4 rounded-full text-xs uppercase tracking-[0.28em] font-medium hover:bg-[var(--color-gold-soft)] transition-all duration-500 cursor-pointer"
+            >
+              Solicitar mi cupo
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/15 transition-transform duration-500 group-hover:translate-x-0.5">→</span>
+            </button>
+            <a
+              href="#evento"
+              class="group inline-flex items-center gap-3 px-6 py-4 rounded-full border border-[var(--color-line)] bg-black/30 backdrop-blur-md hover:border-[var(--color-gold)]/40 text-xs uppercase tracking-[0.28em] text-[var(--color-ink)] hover:text-[var(--color-ink)] transition-colors duration-500"
+            >
+              <span class="ornament text-current"></span>
+              Conocer la cumbre
+            </a>
+          </div>
+
+          <!-- Trust badge / +50 años -->
+          <div class="mt-12 sm:mt-14 inline-flex items-center gap-5 px-5 py-4 rounded-2xl bg-black/40 backdrop-blur-md border border-[var(--color-line)] max-w-xl" data-reveal data-reveal-delay="4">
+            <div class="flex items-baseline">
+              <span class="font-serif text-4xl sm:text-5xl gold-text leading-none">{EVENT.experience.years}</span>
+              <span class="font-serif text-xl text-[var(--color-gold-soft)] ml-1">años</span>
+            </div>
+            <div class="text-xs sm:text-[13px] text-[var(--color-ink-dim)] leading-snug">
+              <span class="text-[var(--color-ink)]">Experiencia comprobada.</span> Equipo de CEOs y expertos que han construido y escalado operaciones aseguradoras en LATAM.
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 xl:col-span-5 lg:pl-4 xl:pl-8" data-reveal data-reveal-delay="3">
+          <div class="relative">
+            <!-- Floating date orbit -->
+            <div class="absolute -top-14 right-2 sm:right-4 hidden sm:flex items-center justify-center w-28 h-28 rounded-full border border-[var(--color-gold)]/20">
+              <div class="absolute inset-0 rounded-full border border-[var(--color-gold)]/10 animate-[spin-slow_70s_linear_infinite]"></div>
+              <div class="text-center">
+                <div class="text-[9px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)] leading-none mb-1">02·09</div>
+                <div class="font-serif text-base text-[var(--color-ink)] leading-none">2026</div>
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-ink-dim)] mb-5">Cuenta regresiva</div>
+            <div class="rounded-3xl bg-black/40 backdrop-blur-md border border-[var(--color-line)] p-3 sm:p-4">
+              <Countdown client:load targetIso={EVENT.date} />
+            </div>
+            <div class="mt-6 flex items-start gap-3 text-xs sm:text-sm text-[var(--color-ink-dim)] leading-relaxed">
+              <span class="mt-1.5 inline-block w-1.5 h-1.5 bg-[var(--color-coral)] rounded-full animate-[pulse-slow_3s_ease-in-out_infinite] shrink-0"></span>
+              <span>
+                <span class="text-[var(--color-gold-soft)]">{EVENT.location}.</span>
+                Una sola noche. Una sola sala. La conversación que marcará la próxima década del seguro en LATAM.
+              </span>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-dim)]">
+              <span>{EVENT.invited}</span>
+              <span class="text-[var(--color-gold)]/40">·</span>
+              <span>{EVENT.seats} cupos</span>
+              <span class="text-[var(--color-gold)]/40">·</span>
+              <span>Primera edición</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="relative z-10 pb-8 sm:pb-10 flex items-center justify-center text-[10px] uppercase tracking-[0.4em] text-[var(--color-ink-dim)] gap-3">
+      <span class="h-7 w-px bg-gradient-to-b from-transparent via-[var(--color-gold)]/60 to-transparent animate-[pulse-slow_3s_ease-in-out_infinite]"></span>
+      <span>Desliza</span>
+    </div>
+  </div>
+</section>

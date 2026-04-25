@@ -1,0 +1,135 @@
+---
+import { Countdown } from "./Countdown";
+import { EVENT } from "../lib/event";
+
+const tiers = [
+  {
+    name: "Observador",
+    sub: "Aseguradora · Reaseguradora",
+    seats: "60 cupos",
+    price: "Cortesía",
+    perks: [
+      "Acceso completo a la velada",
+      "Cena de tres tiempos en patio",
+      "Demo room privada",
+      "Networking curado por mesa",
+    ],
+    cta: "Solicitar invitación",
+    featured: false,
+    accent: "rose",
+  },
+  {
+    name: "Estratega",
+    sub: "C-Suite + 1 acompañante",
+    seats: "40 cupos",
+    price: "USD 1.450",
+    perks: [
+      "Todo lo del nivel Observador",
+      "Acompañante o pareja",
+      "Mesa redonda privada pre-evento",
+      "Suite reservada en Sofitel · 2 noches",
+      "Tour privado por la ciudad amurallada",
+    ],
+    cta: "Asegurar mi mesa",
+    featured: true,
+    accent: "gold",
+  },
+  {
+    name: "Patrocinador",
+    sub: "Insurtech · Reasegurador",
+    seats: "20 cupos",
+    price: "Bajo conversación",
+    perks: [
+      "8 invitaciones para tu equipo",
+      "Slot en demo room",
+      "Mención en agenda y materiales",
+      "Acceso al directorio post-evento",
+    ],
+    cta: "Hablar con el equipo",
+    featured: false,
+    accent: "coral",
+  },
+];
+---
+<section id="acceso" class="relative bg-[var(--color-bg)] text-[var(--color-ink)] py-28 sm:py-36 overflow-hidden border-t border-[var(--color-line)]">
+  <div class="absolute top-0 inset-x-0 h-[40rem] pointer-events-none opacity-60 [background:radial-gradient(ellipse_at_top,rgba(212,168,87,0.10),transparent_60%)]"></div>
+  <div class="glow-blob coral absolute bottom-0 right-0 w-[28rem] h-[28rem]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="text-center mb-14 sm:mb-16">
+      <div class="inline-flex items-center gap-3 mb-5" data-reveal>
+        <span class="ornament text-[var(--color-gold)]"></span>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">Niveles de acceso</span>
+        <span class="ornament text-[var(--color-gold)]"></span>
+      </div>
+      <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.025em] max-w-3xl mx-auto text-balance" data-reveal data-reveal-delay="1">
+        Solo <em class="italic gold-text">120 sillas.</em><br/>Una vez ocupadas, se cierra.
+      </h2>
+      <p class="mt-6 text-[var(--color-ink-dim)] max-w-xl mx-auto text-pretty" data-reveal data-reveal-delay="2">
+        El comité revisa cada solicitud en menos de 72 horas. Las invitaciones se asignan por orden de llegada y por encaje estratégico con la sala.
+      </p>
+
+      <div class="mt-10 inline-flex flex-col items-center gap-3 px-6 py-4 rounded-full border border-[var(--color-line)] bg-white/[0.02]" data-reveal data-reveal-delay="3">
+        <div class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-ink-dim)]">Cierra solicitudes en</div>
+        <Countdown client:visible targetIso={EVENT.date} compact />
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-4 sm:gap-5">
+      {tiers.map((t, i) => (
+        <article
+          class={`relative rounded-3xl p-7 sm:p-8 flex flex-col overflow-hidden transition-all duration-700 lift-on-hover ${
+            t.featured
+              ? "bg-gradient-to-br from-[var(--color-gold)]/[0.08] via-[var(--color-bg-soft)] to-[var(--color-bg-soft)] border border-[var(--color-gold)]/40 lg:scale-[1.02] shadow-[0_30px_80px_-30px_rgba(212,168,87,0.45)]"
+              : "bg-gradient-to-br from-white/[0.04] to-transparent border border-[var(--color-line)] hover:border-[var(--color-gold)]/30"
+          }`}
+          data-reveal
+          data-reveal-delay={String(i + 1)}
+        >
+          {t.featured && (
+            <span class="absolute top-5 right-5 text-[9px] uppercase tracking-[0.35em] px-3 py-1.5 rounded-full bg-[var(--color-gold)] text-black">
+              Más solicitado
+            </span>
+          )}
+          <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[var(--color-gold)]/[0.05] blur-3xl"></div>
+
+          <div class="relative">
+            <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-gold-soft)] mb-1.5">{t.sub}</div>
+            <h3 class="font-serif text-3xl sm:text-4xl">{t.name}</h3>
+
+            <div class="mt-6 flex items-baseline gap-3">
+              <span class="font-serif text-3xl sm:text-4xl">{t.price}</span>
+            </div>
+            <div class="mt-1.5 text-[10px] text-[var(--color-ink-dim)] uppercase tracking-[0.28em]">{t.seats}</div>
+
+            <ul class="mt-8 space-y-3">
+              {t.perks.map((p) => (
+                <li class="flex items-start gap-3 text-sm text-[var(--color-ink-dim)] leading-relaxed">
+                  <svg class="mt-1 w-4 h-4 shrink-0 text-[var(--color-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-open-modal="invitation"
+            class={`relative mt-9 group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-full text-xs uppercase tracking-[0.28em] transition-all duration-500 cursor-pointer ${
+              t.featured
+                ? "cta-glow bg-[var(--color-gold)] text-black hover:bg-[var(--color-gold-soft)]"
+                : "border border-[var(--color-gold)]/40 text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-black"
+            }`}
+          >
+            {t.cta}
+            <span class="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
+          </button>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-10 text-center text-xs text-[var(--color-ink-dim)] max-w-2xl mx-auto" data-reveal>
+      Las cortesías están reservadas para roles que <em class="text-[var(--color-gold-soft)]">contribuyen a la conversación</em>: Underwriting, Producto, Tecnología, Distribución, Reaseguro, Regulación.
+    </p>
+  </div>
+</section>

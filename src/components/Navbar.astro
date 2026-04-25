@@ -1,0 +1,96 @@
+---
+import { EVENT } from "../lib/event";
+---
+<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-4 sm:pt-5">
+    <div
+      id="nav-pill"
+      class="relative flex items-center justify-between gap-4 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full glass shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)] transition-all duration-500"
+    >
+      <a href="#top" class="group flex items-center gap-3 pl-1 sm:pl-2 shrink-0">
+        <span class="relative w-8 h-8 rounded-full border border-[var(--color-gold)]/40 flex items-center justify-center overflow-hidden">
+          <span class="absolute inset-0 rounded-full bg-gradient-to-br from-[var(--color-gold)]/30 via-transparent to-[var(--color-coral)]/30 opacity-80 group-hover:opacity-100 transition-opacity"></span>
+          <span class="relative font-serif text-sm gold-text leading-none">L</span>
+        </span>
+        <span class="hidden xs:flex items-baseline gap-2.5">
+          <span class="font-serif text-base sm:text-lg tracking-normal text-[var(--color-ink)]" style="letter-spacing:0.005em">Luntriqa</span>
+          <span class="text-[10px] uppercase tracking-[0.32em] text-[var(--color-ink-dim)]">Summit</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[var(--color-ink-dim)] whitespace-nowrap">
+        <a href="#evento" class="px-3 py-2 rounded-full hover:text-[var(--color-ink)] hover:bg-white/[0.03] transition-colors">El Evento</a>
+        <a href="#agenda" class="px-3 py-2 rounded-full hover:text-[var(--color-ink)] hover:bg-white/[0.03] transition-colors">Agenda</a>
+        <a href="#speakers" class="px-3 py-2 rounded-full hover:text-[var(--color-ink)] hover:bg-white/[0.03] transition-colors">Voces</a>
+        <a href="#galeria" class="px-3 py-2 rounded-full hover:text-[var(--color-ink)] hover:bg-white/[0.03] transition-colors">Cartagena</a>
+        <a href="#acceso" class="px-3 py-2 rounded-full hover:text-[var(--color-ink)] hover:bg-white/[0.03] transition-colors">Acceso</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-dim)] pr-2">
+          <span class="inline-block w-1.5 h-1.5 bg-[var(--color-coral)] rounded-full animate-[pulse-slow_3s_ease-in-out_infinite]"></span>
+          Aplicaciones abiertas
+        </span>
+        <button
+          type="button"
+          data-open-modal="invitation"
+          class="group inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[var(--color-gold)] text-black hover:bg-[var(--color-gold-soft)] transition-colors duration-300 cursor-pointer"
+        >
+          <span class="hidden sm:inline">Solicitar invitación</span>
+          <span class="sm:hidden">Aplicar</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+        </button>
+        <button id="nav-menu-btn" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--color-line)] text-[var(--color-ink-dim)] hover:text-[var(--color-ink)] hover:border-[var(--color-gold)]/40 transition-colors" aria-label="Abrir menú">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="nav-mobile" class="lg:hidden hidden mt-2 rounded-3xl glass-strong border border-[var(--color-line)] overflow-hidden">
+      <nav class="flex flex-col p-2 text-sm uppercase tracking-[0.18em] text-[var(--color-ink-dim)]">
+        <a href="#evento" class="px-4 py-3 rounded-2xl hover:bg-white/[0.04] hover:text-[var(--color-ink)]">El Evento</a>
+        <a href="#agenda" class="px-4 py-3 rounded-2xl hover:bg-white/[0.04] hover:text-[var(--color-ink)]">Agenda</a>
+        <a href="#speakers" class="px-4 py-3 rounded-2xl hover:bg-white/[0.04] hover:text-[var(--color-ink)]">Voces</a>
+        <a href="#galeria" class="px-4 py-3 rounded-2xl hover:bg-white/[0.04] hover:text-[var(--color-ink)]">Cartagena</a>
+        <a href="#acceso" class="px-4 py-3 rounded-2xl hover:bg-white/[0.04] hover:text-[var(--color-ink)]">Acceso</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const nav = document.getElementById("site-nav");
+    const pill = document.getElementById("nav-pill");
+    const btn = document.getElementById("nav-menu-btn");
+    const mobile = document.getElementById("nav-mobile");
+    let lastY = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (pill) {
+        if (y > 24) {
+          pill.classList.add("py-2");
+          pill.classList.remove("py-3");
+        } else {
+          pill.classList.remove("py-2");
+          pill.classList.add("py-3");
+        }
+      }
+      if (nav) {
+        if (y > lastY && y > 240) nav.style.transform = "translateY(-110%)";
+        else nav.style.transform = "translateY(0)";
+        lastY = y;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    if (btn && mobile) {
+      btn.addEventListener("click", () => mobile.classList.toggle("hidden"));
+      mobile.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobile.classList.add("hidden")));
+    }
+  })();
+</script>
+
+<style>
+  @media (min-width: 380px) { .xs\:flex { display: flex; } }
+</style>

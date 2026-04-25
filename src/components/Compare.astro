@@ -1,0 +1,82 @@
+---
+const before = [
+  { t: "Interrupciones de Servicio", d: "Pérdida de ventas durante implementaciones lentas y costosas." },
+  { t: "Migraciones Traumáticas", d: "Incompatibilidad de datos y procesos que frenan tu negocio." },
+  { t: "Costos Millonarios", d: "Inversiones superiores a $2M en core systems tradicionales." },
+  { t: "Procesos Manuales", d: "Dependencia de personas y hojas de cálculo para operaciones críticas." },
+];
+
+const after = [
+  { t: "Cero Tiempo de Inactividad", d: "Transición invisible para el cliente final y los agentes." },
+  { t: "Retorno Inmediato", d: "Sin fugas de dinero por procesos de transición." },
+  { t: "Implementación en Semanas", d: "No en años. Tecnología lista para producción desde el día uno." },
+  { t: "Automatización Total", d: "Procesos digitales de punta a punta sin intervención manual." },
+];
+---
+<section class="relative bg-[var(--color-bg)] text-[var(--color-ink)] py-24 sm:py-32 overflow-hidden border-t border-[var(--color-line)]">
+  <div class="glow-blob gold absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] animate-[glow_8s_ease-in-out_infinite] opacity-40"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="text-center mb-14 sm:mb-16">
+      <div class="inline-flex items-center gap-3 mb-5" data-reveal>
+        <span class="ornament text-[var(--color-gold)]"></span>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">El método Luntriqa</span>
+        <span class="ornament text-[var(--color-gold)]"></span>
+      </div>
+      <h2 class="font-serif font-light text-3xl sm:text-4xl lg:text-[3.5rem] leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto text-balance" data-reveal data-reveal-delay="1">
+        Tecnología que se integra <em class="italic gold-text">sin detener</em> tu operación.
+      </h2>
+      <p class="mt-5 text-[var(--color-ink-dim)] max-w-2xl mx-auto text-pretty" data-reveal data-reveal-delay="2">
+        A diferencia de otros sistemas, <span class="text-[var(--color-ink)]">Luntriqa</span> permite implementar tecnología sin frenar tu negocio.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-4 sm:gap-6">
+      <!-- Antes -->
+      <div class="relative rounded-3xl border border-[var(--color-line)] bg-gradient-to-br from-[var(--color-coral)]/[0.06] to-transparent p-6 sm:p-8 overflow-hidden" data-reveal>
+        <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[var(--color-coral)]/[0.08] blur-3xl"></div>
+
+        <div class="relative flex items-center gap-3 mb-6">
+          <span class="text-[10px] uppercase tracking-[0.35em] text-[var(--color-coral)] px-3 py-1.5 rounded-full border border-[var(--color-coral)]/30 bg-[var(--color-coral)]/[0.08]">Antes</span>
+          <span class="text-xs uppercase tracking-[0.25em] text-[var(--color-ink-dim)]">Sistemas tradicionales</span>
+        </div>
+
+        <ul class="relative space-y-5">
+          {before.map((b) => (
+            <li class="flex items-start gap-4">
+              <span class="mt-1 inline-flex w-7 h-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-coral)]/40 text-[var(--color-coral)] text-sm">✕</span>
+              <div>
+                <div class="font-serif text-lg text-[var(--color-ink)] leading-snug">{b.t}</div>
+                <div class="mt-1 text-sm text-[var(--color-ink-dim)] leading-relaxed text-pretty">{b.d}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Después -->
+      <div class="relative rounded-3xl border border-[var(--color-gold)]/40 bg-gradient-to-br from-[var(--color-gold)]/[0.10] to-transparent p-6 sm:p-8 overflow-hidden shadow-[0_30px_80px_-30px_rgba(212,168,87,0.5)]" data-reveal data-reveal-delay="2">
+        <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[var(--color-gold)]/[0.10] blur-3xl"></div>
+
+        <div class="relative flex items-center gap-3 mb-6">
+          <span class="text-[10px] uppercase tracking-[0.35em] text-black px-3 py-1.5 rounded-full bg-[var(--color-gold)]">Después</span>
+          <span class="text-xs uppercase tracking-[0.25em] text-[var(--color-gold-soft)]">Con Luntriqa</span>
+        </div>
+
+        <ul class="relative space-y-5">
+          {after.map((a) => (
+            <li class="flex items-start gap-4">
+              <span class="mt-1 inline-flex w-7 h-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-gold)]/60 text-[var(--color-gold)] bg-[var(--color-gold)]/[0.10]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>
+              </span>
+              <div>
+                <div class="font-serif text-lg text-[var(--color-ink)] leading-snug">{a.t}</div>
+                <div class="mt-1 text-sm text-[var(--color-ink-dim)] leading-relaxed text-pretty">{a.d}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

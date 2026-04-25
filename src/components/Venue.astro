@@ -1,0 +1,62 @@
+---
+---
+<section class="relative bg-[var(--color-bg)] text-[var(--color-ink)] overflow-hidden border-t border-[var(--color-line)]">
+  <div class="grid lg:grid-cols-12 min-h-[80vh]">
+    <!-- Atmospheric gradient panel (no photo) -->
+    <div class="lg:col-span-7 relative min-h-[55vh] bg-gradient-to-br from-[var(--color-teal)] via-[var(--color-bg-warm)] to-[var(--color-bg)] overflow-hidden">
+      <!-- Soft radial highlights -->
+      <div class="absolute inset-0 [background:radial-gradient(circle_at_25%_30%,rgba(212,168,87,0.18),transparent_55%),radial-gradient(circle_at_75%_75%,rgba(45,89,97,0.4),transparent_60%),radial-gradient(circle_at_50%_100%,rgba(226,106,74,0.10),transparent_60%)]"></div>
+
+      <!-- Concentric architectural rings (right side) — static for perf -->
+      <div class="absolute -right-32 top-1/2 -translate-y-1/2 w-[42rem] h-[42rem] rounded-full border border-[var(--color-gold)]/15"></div>
+      <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-[32rem] h-[32rem] rounded-full border border-[var(--color-gold)]/12"></div>
+      <div class="absolute -right-8 top-1/2 -translate-y-1/2 w-[22rem] h-[22rem] rounded-full border border-[var(--color-gold)]/20"></div>
+      <div class="absolute right-12 top-1/2 -translate-y-1/2 w-[12rem] h-[12rem] rounded-full bg-[var(--color-gold)]/[0.04] backdrop-blur-md flex items-center justify-center">
+        <span class="font-serif text-5xl gold-text">L</span>
+      </div>
+
+      <div class="grain"></div>
+
+      <!-- Floating plaques -->
+      <div class="absolute top-8 left-8 sm:top-12 sm:left-12 max-w-[16rem] glass rounded-2xl px-5 py-4">
+        <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-gold-soft)]">Convento</div>
+        <div class="font-serif text-lg sm:text-xl text-[var(--color-ink)] leading-snug">Siglo XVII · 1621</div>
+      </div>
+      <div class="absolute bottom-12 left-12 max-w-[18rem] glass rounded-2xl px-5 py-4 hidden sm:block">
+        <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-gold-soft)]">Distinción</div>
+        <div class="font-serif text-base sm:text-lg text-[var(--color-ink)] leading-snug">Leading Hotels of the World</div>
+      </div>
+      <div class="absolute top-1/2 left-12 -translate-y-1/2 max-w-[14rem] glass rounded-2xl px-5 py-4 hidden lg:block">
+        <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-coral)]">Cocktail</div>
+        <div class="font-serif text-base text-[var(--color-ink)] leading-snug">Vestimenta elegante</div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 relative px-6 sm:px-12 lg:px-14 py-20 lg:py-28 flex flex-col justify-center bg-[var(--color-bg-soft)]">
+      <div class="flex items-center gap-3 mb-6" data-reveal>
+        <span class="ornament text-[var(--color-gold)]"></span>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">El escenario</span>
+      </div>
+      <h2 class="font-serif font-light text-4xl sm:text-5xl leading-[1.05] tracking-[-0.02em] text-balance" data-reveal data-reveal-delay="1">
+        Sofitel Legend <em class="italic gold-text">Santa Clara.</em>
+      </h2>
+      <p class="mt-6 text-[var(--color-ink-dim)] leading-relaxed text-pretty" data-reveal data-reveal-delay="2">
+        Un convento del siglo XVII convertido en uno de los hoteles más exclusivos del Caribe. Patios de piedra, fuentes de mármol, candelabros encendidos. El tipo de lugar que hace que una conversación de negocios se vuelva una memoria.
+      </p>
+
+      <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 text-sm" data-reveal data-reveal-delay="3">
+        {[
+          { k: "Ciudad", v: "Cartagena de Indias" },
+          { k: "Vestimenta", v: "Cocktail elegante" },
+          { k: "Capacidad", v: "120 invitados" },
+          { k: "Idioma", v: "Español · Inglés" },
+        ].map((it) => (
+          <div class="border-l border-[var(--color-gold)]/30 pl-4">
+            <dt class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-dim)] mb-1.5">{it.k}</dt>
+            <dd class="text-[var(--color-ink)] font-serif text-base sm:text-lg">{it.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

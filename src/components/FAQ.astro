@@ -1,0 +1,59 @@
+---
+const faqs = [
+  {
+    q: "¿Por qué solo 120 personas?",
+    a: "La calidad de una conversación cae exponencialmente después de cierto tamaño. 120 es el número que permite que cada asistente se siente al menos una vez con cada perfil clave de la sala.",
+  },
+  {
+    q: "¿Quién puede solicitar invitación?",
+    a: "C-Suite y reportes directos de aseguradoras, reaseguradoras, insurtechs en producción, fintechs con seguros embebidos, reguladores y fondos especializados. El comité revisa cada solicitud individualmente.",
+  },
+  {
+    q: "¿La cumbre se transmite o graba?",
+    a: "No. Aplicamos Chatham House Rule. No hay grabación ni transmisión. Lo que se discute en la sala se queda en la sala — esa es la única forma de que la gente hable en serio.",
+  },
+  {
+    q: "¿Está incluido el hospedaje?",
+    a: "El nivel Estratega incluye dos noches en el Sofitel Legend Santa Clara. El nivel Observador incluye tarifa preferencial. Coordinamos traslados desde el aeropuerto para todos los confirmados.",
+  },
+  {
+    q: "¿Hay pitches o demos comerciales abiertos?",
+    a: "No. La demo room muestra integraciones funcionando en producción, no presentaciones de ventas. Los patrocinadores aparecen en materiales pero no toman el escenario.",
+  },
+  {
+    q: "¿Cuándo se cierran las invitaciones?",
+    a: "Las invitaciones se cierran cuando se llenan los 120 cupos o el 17 de agosto, lo que ocurra primero. La edición 2025 cerró 6 semanas antes de la fecha objetivo.",
+  },
+];
+---
+<section class="relative bg-[var(--color-bg-soft)] text-[var(--color-ink)] py-28 sm:py-36 border-t border-[var(--color-line)]">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-4">
+      <div class="flex items-center gap-3 mb-5" data-reveal>
+        <span class="ornament text-[var(--color-gold)]"></span>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">Preguntas frecuentes</span>
+      </div>
+      <h2 class="font-serif font-light text-4xl sm:text-5xl leading-[1.05] tracking-[-0.02em] mb-8 text-balance" data-reveal data-reveal-delay="1">
+        Lo que <em class="italic gold-text">querrás saber</em> antes de aplicar.
+      </h2>
+      <p class="text-sm text-[var(--color-ink-dim)] text-pretty" data-reveal data-reveal-delay="2">
+        ¿Algo más? Escríbenos a
+        <a href="mailto:hola@cis.events" class="text-[var(--color-gold)] underline-offset-4 hover:underline">hola@cis.events</a>.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 space-y-3">
+      {faqs.map((f, i) => (
+        <details class="group rounded-2xl border border-[var(--color-line)] bg-gradient-to-br from-white/[0.02] to-transparent hover:border-[var(--color-gold)]/30 transition-colors duration-500 overflow-hidden" data-reveal data-reveal-delay={String((i % 4) + 1)}>
+          <summary class="flex items-start justify-between gap-6 cursor-pointer list-none px-6 py-5 sm:px-7 sm:py-6">
+            <span class="font-serif text-base sm:text-lg lg:text-xl text-[var(--color-ink)] leading-snug pr-4">{f.q}</span>
+            <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--color-gold)]/40 text-[var(--color-gold)] transition-transform duration-500 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <div class="px-6 pb-6 sm:px-7 sm:pb-7 text-sm text-[var(--color-ink-dim)] leading-relaxed max-w-2xl text-pretty">
+            {f.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

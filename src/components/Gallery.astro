@@ -1,0 +1,113 @@
+---
+import { pic } from "../lib/images";
+
+const tiles = [
+  {
+    kind: "image",
+    src: pic("ctg-night-bay-2", 1200, 1500),
+    alt: "Bahía caribeña al atardecer",
+    label: "Bahía al atardecer",
+    span: "row-span-2",
+  },
+  {
+    kind: "quote",
+    text: "Cinco siglos de historia, calles de coral y piedra.",
+    grad: "from-[var(--color-gold)]/15 via-[var(--color-coral)]/10 to-transparent",
+  },
+  {
+    kind: "stat",
+    big: "1533",
+    label: "Año fundacional · Cartagena de Indias",
+    grad: "from-[var(--color-teal)]/40 via-[var(--color-teal-soft)]/15 to-transparent",
+  },
+  {
+    kind: "tag",
+    icon: "◇",
+    label: "Patios coloniales",
+    sub: "El Sofitel Santa Clara fue convento agustino antes de ser hotel.",
+    grad: "from-[var(--color-rose)]/20 via-[var(--color-coral)]/10 to-transparent",
+  },
+  {
+    kind: "image",
+    src: pic("ctg-walls-night-3", 1200, 1500),
+    alt: "Murallas iluminadas",
+    label: "Murallas iluminadas",
+    span: "row-span-2",
+  },
+  {
+    kind: "quote",
+    text: "La ciudad hace bajar la guardia. Es donde empiezan los acuerdos.",
+    grad: "from-[var(--color-coral-deep)]/20 via-[var(--color-gold)]/10 to-transparent",
+  },
+];
+---
+<section id="galeria" class="relative bg-[var(--color-bg)] text-[var(--color-ink)] py-28 sm:py-36 overflow-hidden">
+  <div class="glow-blob coral absolute top-0 right-0 w-[30rem] h-[30rem]"></div>
+  <div class="glow-blob gold absolute bottom-10 left-0 w-[26rem] h-[26rem]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-8 mb-12 sm:mb-16">
+      <div class="lg:col-span-6">
+        <div class="flex items-center gap-3 mb-5" data-reveal>
+          <span class="ornament text-[var(--color-gold)]"></span>
+          <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">Cartagena · 2026</span>
+        </div>
+        <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.02em] text-balance" data-reveal data-reveal-delay="1">
+          La ciudad <em class="italic coral-text">no es decoración.</em><br/>Es el motivo.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 lg:pt-8 text-[var(--color-ink-dim)] leading-relaxed text-pretty" data-reveal data-reveal-delay="2">
+        Cinco siglos de historia, calles de coral y piedra, atardeceres que detienen una conversación. Cartagena hace que la gente baje la guardia — y bajar la guardia es donde empiezan los grandes acuerdos.
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 grid-flow-row-dense gap-3 sm:gap-4 auto-rows-[160px] sm:auto-rows-[220px] lg:auto-rows-[260px]">
+      {tiles.map((t, i) => {
+        const baseCls = `group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--color-line)] hover:border-[var(--color-gold)]/40 transition-all duration-700 lift-on-hover`;
+
+        if (t.kind === "image") {
+          return (
+            <figure class={`${baseCls} ${t.span}`} data-reveal data-reveal-delay={String((i % 4) + 1)}>
+              <img
+                src={t.src}
+                alt={t.alt}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover grayscale-[0.2] transition-transform duration-[1800ms] ease-out group-hover:scale-110 group-hover:grayscale-0"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-gold)]/0 to-[var(--color-coral)]/0 group-hover:from-[var(--color-gold)]/10 group-hover:to-[var(--color-coral)]/10 transition-all duration-700 mix-blend-overlay"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-gold-soft)]">{t.label}</span>
+              </figcaption>
+            </figure>
+          );
+        }
+        if (t.kind === "quote") {
+          return (
+            <blockquote class={`${baseCls} bg-gradient-to-br ${t.grad} p-6 sm:p-7 flex flex-col justify-between`} data-reveal data-reveal-delay={String((i % 4) + 1)}>
+              <span class="font-serif text-[var(--color-gold)] text-2xl">"</span>
+              <p class="font-serif text-base sm:text-lg lg:text-xl leading-snug text-[var(--color-ink)] text-balance">{t.text}</p>
+              <span class="ornament text-[var(--color-gold)]/60"></span>
+            </blockquote>
+          );
+        }
+        if (t.kind === "stat") {
+          return (
+            <div class={`${baseCls} bg-gradient-to-br ${t.grad} p-6 sm:p-7 flex flex-col justify-between`} data-reveal data-reveal-delay={String((i % 4) + 1)}>
+              <div class="font-serif text-5xl sm:text-6xl lg:text-7xl text-[var(--color-ink)] tabular-nums leading-none">{t.big}</div>
+              <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-ink-dim)]">{t.label}</div>
+            </div>
+          );
+        }
+        return (
+          <div class={`${baseCls} bg-gradient-to-br ${t.grad} p-6 sm:p-7 flex flex-col`} data-reveal data-reveal-delay={String((i % 4) + 1)}>
+            <span class="font-serif text-3xl text-[var(--color-gold)] mb-4 transition-transform duration-700 group-hover:rotate-90">{t.icon}</span>
+            <h3 class="font-serif text-lg sm:text-xl text-[var(--color-ink)] leading-snug">{t.label}</h3>
+            <p class="mt-2 text-xs sm:text-sm text-[var(--color-ink-dim)] leading-relaxed">{t.sub}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+const pillars = [
+  {
+    n: "01",
+    t: "Acceso curado",
+    d: "Solo 120 invitaciones. CEOs, CTOs, Chief Underwriters y reguladores LATAM. Ningún boleto en venta abierta.",
+    icon: "🗝",
+    accent: "gold",
+  },
+  {
+    n: "02",
+    t: "Chatham House Rule",
+    d: "Lo que se dice en la sala se queda en la sala. Sin grabación, sin redes, sin pitches. Solo intercambios honestos.",
+    icon: "◈",
+    accent: "coral",
+  },
+  {
+    n: "03",
+    t: "Producto, no marketing",
+    d: "Mostraremos integraciones reales — suscripción API-first, claims paramétricos, seguros embebidos en checkout — corriendo en producción.",
+    icon: "◆",
+    accent: "rose",
+  },
+  {
+    n: "04",
+    t: "Cartagena de noche",
+    d: "Cena privada en patio colonial del Sofitel Santa Clara. La ciudad amurallada como telón. Pocas oportunidades de network valen tanto.",
+    icon: "✦",
+    accent: "gold",
+  },
+];
+const accentMap: Record<string, string> = {
+  gold: "text-[var(--color-gold)]",
+  coral: "text-[var(--color-coral)]",
+  rose: "text-[var(--color-rose)]",
+};
+---
+<section class="relative bg-[var(--color-bg-soft)] text-[var(--color-ink)] py-28 sm:py-36 overflow-hidden">
+  <div class="glow-blob coral absolute top-0 left-1/4 w-[30rem] h-[30rem]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="flex items-end justify-between flex-wrap gap-8 mb-14 sm:mb-16">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-5" data-reveal>
+          <span class="ornament text-[var(--color-gold)]"></span>
+          <span class="text-[10px] uppercase tracking-[0.4em] text-[var(--color-gold-soft)]">Por qué asistir</span>
+        </div>
+        <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.02em] text-balance" data-reveal data-reveal-delay="1">
+          Cuatro razones por las que <em class="italic coral-text">no querrás</em> perdértelo.
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {pillars.map((p, i) => (
+        <article
+          class="group relative rounded-3xl bg-gradient-to-br from-white/[0.04] to-transparent border border-[var(--color-line)] hover:border-[var(--color-gold)]/30 transition-all duration-700 p-7 sm:p-8 min-h-[280px] flex flex-col overflow-hidden lift-on-hover"
+          data-reveal
+          data-reveal-delay={String((i % 4) + 1)}
+        >
+          <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[var(--color-gold)]/[0.04] group-hover:bg-[var(--color-gold)]/[0.10] transition-all duration-1000 blur-3xl"></div>
+
+          <div class="relative flex items-center justify-between mb-7">
+            <span class={`font-serif text-2xl ${accentMap[p.accent]}`}>{p.icon}</span>
+            <span class="font-serif text-sm text-[var(--color-ink-dim)]">{p.n}</span>
+          </div>
+
+          <h3 class="relative font-serif text-2xl sm:text-[1.65rem] text-[var(--color-ink)] leading-tight">{p.t}</h3>
+          <p class="relative mt-4 text-sm text-[var(--color-ink-dim)] leading-relaxed flex-1 text-pretty">{p.d}</p>
+
+          <div class="relative mt-6 h-px w-12 bg-[var(--color-gold)]/40 group-hover:w-20 transition-all duration-700"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

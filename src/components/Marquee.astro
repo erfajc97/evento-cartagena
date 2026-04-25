@@ -1,0 +1,30 @@
+---
+const items = [
+  { t: "Suscripción algorítmica", c: "gold" },
+  { t: "Seguros embebidos", c: "coral" },
+  { t: "Distribución digital", c: "gold" },
+  { t: "Claims en tiempo real", c: "rose" },
+  { t: "Open insurance", c: "coral" },
+  { t: "Riesgo paramétrico", c: "gold" },
+  { t: "Telemetría e IoT", c: "rose" },
+  { t: "Reaseguro alternativo", c: "coral" },
+  { t: "Underwriting con IA", c: "gold" },
+];
+const colorMap: Record<string, string> = {
+  gold: "text-[var(--color-gold)]",
+  coral: "text-[var(--color-coral)]",
+  rose: "text-[var(--color-rose)]",
+};
+---
+<section class="relative bg-[var(--color-bg)] py-px overflow-hidden border-y border-[var(--color-line)]">
+  <div class="absolute inset-y-0 left-0 w-32 sm:w-48 z-10 bg-gradient-to-r from-[var(--color-bg)] to-transparent pointer-events-none"></div>
+  <div class="absolute inset-y-0 right-0 w-32 sm:w-48 z-10 bg-gradient-to-l from-[var(--color-bg)] to-transparent pointer-events-none"></div>
+  <div class="flex whitespace-nowrap py-7 sm:py-8 [animation:marquee_55s_linear_infinite] hover:[animation-play-state:paused]">
+    {[...items, ...items, ...items].map((it) => (
+      <span class="inline-flex items-center gap-5 px-7 sm:px-10 text-xs uppercase tracking-[0.32em] text-[var(--color-ink)]/80">
+        <svg class={`w-3 h-3 ${colorMap[it.c]}`} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/></svg>
+        {it.t}
+      </span>
+    ))}
+  </div>
+</section>
